@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shake Shack Canada | Stand For Something Good</title>
+    <!-- Official Shake Shack Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --shack-green: #1F5130; /* Authentic Hunter Green */
+            --shack-lime: #6CB33F;  /* Icon/Accent Green */
+            --text-dark: #000000;
+            --bg-gray: #F2F2F2;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Nunito', sans-serif; 
+            background: var(--white); 
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        /* BANNER */
+        .announcement-bar {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* NAVIGATION */
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid #EAEAEA;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1000;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 26px;
+            letter-spacing: -1.5px;
+            color: var(--shack-green);
+            text-decoration: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 13px;
+            margin-left: 35px;
+            text-transform: uppercase;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 80px 5% 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 550px;
+            color: #444;
+            margin-bottom: 35px;
+        }
+
+        /* MENU LAYOUT */
+        .menu-layout {
+            display: flex;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 5% 100px;
+        }
+
+        /* SIDEBAR CATEGORIES */
+        .category-sidebar {
+            width: 140px;
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+        .cat-link {
+            display: block;
+            margin-bottom: 30px;
+            text-decoration: none;
+            color: #AAA;
+            font-weight: 900;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+        .cat-link.active {
+            color: var(--shack-green);
+            border-left: 4px solid var(--shack-green);
+            padding-left: 12px;
+        }
+
+        /* PRODUCTS */
+        .product-grid {
+            flex: 1;
+            padding-left: 60px;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .grid-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 50px 30px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .img-backing {
+            background: var(--bg-gray);
+            border-radius: 45px;
+            padding: 40px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card:hover .img-backing {
+            transform: scale(1.03);
+        }
+        .img-backing img {
+            width: 100%;
+            max-width: 260px;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.12));
+        }
+
+        .badge-lto {
+            border: 1.5px solid var(--text-dark);
+            padding: 4px 10px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .item-name {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+        .item-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .item-price {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-top: auto;
+        }
+        .item-price span {
+            color: var(--shack-green);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .category-sidebar { display: none; }
+            .product-grid { padding-left: 0; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        Now Open: Yonge & Eglinton + Square One! | King West coming Mid-2026
+    </div>
+
+    <nav>
+        <a href="#" class="logo-text">SHAKE SHACK</a>
+        <div class="nav-links">
+            <a href="#">Menu</a>
+            <a href="#">Values</a>
+            <a href="#">Locations</a>
+            <a href="https://order.shakeshack.ca" target="_blank" style="color: var(--shack-green); border-bottom: 2px solid var(--shack-green);">Order Now</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Better Beef.<br>Brighter Days.</h1>
+        <p>100% Canadian Angus beef, hand-spun shakes, and exclusive Toronto collaborations.</p>
+    </header>
+
+    <div class="menu-layout">
+        <aside class="category-sidebar">
+            <a href="#" class="cat-link active">Burgers</a>
+            <a href="#" class="cat-link">Chicken</a>
+            <a href="#" class="cat-link">Fries</a>
+            <a href="#" class="cat-link">Shakes</a>
+            <a href="#" class="cat-link">Dogs</a>
+        </aside>
+
+        <main class="product-grid">
+            <h2 class="section-title">Chef Collaborations</h2>
+            <div class="grid-wrapper">
+                <!-- BADIALI COLLAB -->
+                <div class="card">
+                    <div class="img-backing">
+                        <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600" alt="Spicy Vodka Chicken Parm">
+                    </div>
+                    <span class="badge-lto">Pizzeria Badiali Collab</span>
+                    <h3 class="item-name">Spicy Vodka Chicken Parm</h3>
+                    <p class="item-desc">Crispy white-meat chicken, Badiali spicy vodka rosé sauce, mozzarella, and fresh basil on a toasted potato bun.</p>
+                    <div class="item-price"><span>$11.99</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="img-backing">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="Pizza Fries">
+                    </div>
+                    <span class="badge-lto">Badiali Collab</span>
+                    <h3 class="item-name">Pizza Fries</h3>
+                    <p class="item-desc">Crinkle cut fries dusted with Badiali pizza seasoning and aged parmesan. Served with pepperoncini dip.</p>
+                    <div class="item-price"><span>$6.99</span></div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 80px;">Burgers</h2>
+            <div class="grid-wrapper">
+                <div class="card">
+                    <div class="img-backing">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="ShackBurger">
+                    </div>
+                    <h3 class="item-name">ShackBurger®</h3>
+                    <p class="item-desc">Angus beef cheeseburger with lettuce, tomato, and ShackSauce.</p>
+                    <div class="item-price">Single: <span>$8.49</span> · Double: <span>$12.49</span></div>
+                </div>
+
+                <div class="card">
+                    <div class="img-backing">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600" alt="SmokeShack">
+                    </div>
+                    <h3 class="item-name">SmokeShack™</h3>
+                    <p class="item-desc">Cheeseburger with applewood-smoked bacon, chopped cherry peppers, and ShackSauce.</p>
+                    <div class="item-price">Single: <span>$10.49</span> · Double: <span>$14.49</span></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 Shake Shack Canada. Stand For Something Good.</p>
+    </footer>
+
+</body>
+</html>
